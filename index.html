@@ -603,7 +603,7 @@
   }
   .chat-head-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; color: var(--ink); }
   .chat-head-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .chat-feed { padding: 14px; display: flex; flex-direction: column; gap: 12px; max-height: 460px; overflow-y: auto; }
+  .chat-feed { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .chat-day {
     align-self: center; padding: 3px 10px; border-radius: 999px;
     background: var(--sunken); color: var(--muted); font-size: 11px; font-weight: 700;
@@ -1587,17 +1587,16 @@
             lastChatSig = sig;
             chatLogs = list;
             saveChats();
-            renderChats(false);
+            renderChats();
           }
         }
       })
       .catch(function () {});
   }
 
-  function renderChats(scrollToBottom) {
+  function renderChats() {
     var feed = document.getElementById('chatFeed');
     if (!feed) return;
-    var nearBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 40;
     feed.innerHTML = '<div class="chat-day">23.5 클레이 사옥 · 실시간 보고방</div>';
     var ceoCount = 0;
     chatLogs.forEach(function (m) {
@@ -1653,9 +1652,6 @@
     if (dc) dc.textContent = String(chatLogs.length);
     if (mc) mc.textContent = String(ceoCount);
     if (tc) tc.textContent = String(chatLogs.length);
-    if (scrollToBottom || nearBottom) {
-      feed.scrollTop = feed.scrollHeight;
-    }
   }
 
   function addChat(who, text) {
@@ -1668,7 +1664,7 @@
     var entry = { who: who, name: meta.name, time: hh + ':' + mm, text: clean };
     chatLogs.push({ id: 'local-' + Date.now().toString(36), who: entry.who, name: entry.name, time: entry.time, text: entry.text });
     saveChats();
-    renderChats(true);
+    renderChats();
     if (window.fetch) {
       fetch(FB_BASE + '/office_chat_logs.json', {
         method: 'POST',
@@ -1739,7 +1735,7 @@
     });
   }
 
-  renderChats(true);
+  renderChats();
   fetchFirebaseChats();
   setInterval(fetchFirebaseChats, 8000);
 })();
