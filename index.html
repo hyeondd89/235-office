@@ -1532,6 +1532,7 @@
     try { window.localStorage.setItem(CHAT_KEY, JSON.stringify(chatLogs)); } catch (e) {}
   }
 
+  var lastChatSig = '';
   function fetchFirebaseChats() {
     if (!window.fetch) return;
     fetch(FB_BASE + '/office_chat_logs.json')
@@ -1553,17 +1554,22 @@
           }
         });
         if (list.length) {
-          chatLogs = list;
-          saveChats();
-          renderChats();
+          var sig = JSON.stringify(list);
+          if (sig !== lastChatSig) {
+            lastChatSig = sig;
+            chatLogs = list;
+            saveChats();
+            renderChats(false);
+          }
         }
       })
       .catch(function () {});
   }
 
-  function renderChats() {
+  function renderChats(scrollToBottom) {
     var feed = document.getElementById('chatFeed');
     if (!feed) return;
+    var nearBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 40;
     feed.innerHTML = '<div class="chat-day">23.5 클레이 사옥 · 실시간 보고방</div>';
     var ceoCount = 0;
     chatLogs.forEach(function (m) {
@@ -1619,7 +1625,9 @@
     if (dc) dc.textContent = String(chatLogs.length);
     if (mc) mc.textContent = String(ceoCount);
     if (tc) tc.textContent = String(chatLogs.length);
-    feed.scrollTop = feed.scrollHeight;
+    if (scrollToBottom || nearBottom) {
+      feed.scrollTop = feed.scrollHeight;
+    }
   }
 
   function addChat(who, text) {
@@ -1632,7 +1640,7 @@
     var entry = { who: who, name: meta.name, time: hh + ':' + mm, text: clean };
     chatLogs.push({ id: 'local-' + Date.now().toString(36), who: entry.who, name: entry.name, time: entry.time, text: entry.text });
     saveChats();
-    renderChats();
+    renderChats(true);
     if (window.fetch) {
       fetch(FB_BASE + '/office_chat_logs.json', {
         method: 'POST',
@@ -1703,7 +1711,7 @@
     });
   }
 
-  renderChats();
+  renderChats(true);
   fetchFirebaseChats();
   setInterval(fetchFirebaseChats, 8000);
 })();
