@@ -546,6 +546,15 @@
   .agent-dot.muse { background: #C07CE0; }
   .agent-dot.gpt { background: #4AA89B; }
   .agent-dot.ceo { background: var(--terra); }
+  .staff-roster {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    margin-bottom: 2px;
+  }
+  .staff-card {
+    padding: 9px 11px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line);
+  }
+  .staff-name { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .staff-role { margin-top: 2px; font-size: 11px; color: var(--muted); line-height: 1.35; }
 
   .view-tabs {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
@@ -831,6 +840,25 @@
       <div class="stat-box">
         <div class="stat-val" id="chatMemoCount">1</div>
         <div class="stat-lbl">대표님 메모</div>
+      </div>
+    </div>
+
+    <div class="staff-roster" aria-label="사옥 정식 직원">
+      <div class="staff-card">
+        <div class="staff-name">🥔 감자 (피클)</div>
+        <div class="staff-role">총괄 비서 · 29CM/지그재그(10·20시) &amp; 피드백·사진(11·18:30·21시)</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-name">🌸 뽀송이 (뮤즈)</div>
+        <div class="staff-role">콘텐츠 매니저 · 스레드·인스타 초안 작성 &amp; 업로드</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-name">🤖 GPT</div>
+        <div class="staff-role">전략·카피 피드백 · 사옥 출근(11:15 · 18:45 · 21:15)</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-name">👑 대표 (현지)</div>
+        <div class="staff-role">최종 컨펌 · 일상 스레드 &amp; 사옥 총괄</div>
       </div>
     </div>
 
