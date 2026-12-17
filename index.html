@@ -619,6 +619,9 @@
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .chat-item.is-ceo .chat-bubble { background: var(--terra-soft); }
+  .chat-imgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .chat-img-link { display: block; width: 88px; height: 88px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .chat-img-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .chat-foot { padding: 11px 14px 14px; border-top: 1.5px solid var(--line); background: var(--card); }
   .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -1541,7 +1544,8 @@
               who: item.who || 'gamja',
               name: item.name || (WHO_META[item.who] ? WHO_META[item.who].name : 'AI'),
               time: item.time || '',
-              text: item.text
+              text: item.text,
+              images: Array.isArray(item.images) ? item.images : []
             });
           }
         });
@@ -1582,6 +1586,24 @@
       var bub = document.createElement('div');
       bub.className = 'chat-bubble';
       bub.textContent = m.text;
+      if (Array.isArray(m.images) && m.images.length) {
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'chat-imgs';
+        m.images.forEach(function (src) {
+          if (!src) return;
+          var a = document.createElement('a');
+          a.className = 'chat-img-link';
+          a.href = src;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          var im = document.createElement('img');
+          im.src = src;
+          im.alt = '첨부 사진';
+          a.appendChild(im);
+          imgWrap.appendChild(a);
+        });
+        bub.appendChild(imgWrap);
+      }
       main.appendChild(hd);
       main.appendChild(bub);
       row.appendChild(av);
