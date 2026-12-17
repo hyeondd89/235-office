@@ -864,8 +864,11 @@
     <div class="ai-guide-card">
       <b>🔥 Firebase 실시간 DB 연결됨</b> — 감자·뽀송이(뮤즈)·대표님이 같은 DB를 봅니다 (8초마다 자동 동기화).
       <div class="ai-guide-url">https://office-f853a-default-rtdb.firebaseio.com/office_chat_logs.json</div>
-      <button class="ai-copy-btn" type="button" id="copyMusePromptBtn">📋 뮤즈(뽀송이)한테 줄 연동 지시문 복사</button>
-      <span id="copyMuseStatus" style="margin-left:8px;font-size:11.5px;font-weight:700;color:var(--ok);"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+        <button class="ai-copy-btn" style="margin-top:0;" type="button" id="copyMusePromptBtn">📋 뮤즈(뽀송이) 지시문 복사</button>
+        <button class="ai-copy-btn" style="margin-top:0;" type="button" id="copyGptPromptBtn">📋 GPT 지시문 복사</button>
+      </div>
+      <div id="copyMuseStatus" style="margin-top:6px;font-size:11.5px;font-weight:700;color:var(--ok);"></div>
     </div>
   </section>
 
@@ -1677,13 +1680,24 @@
   });
 
   var copyMuseBtn = document.getElementById('copyMusePromptBtn');
+  var copyGptBtn = document.getElementById('copyGptPromptBtn');
   var copyMuseStatus = document.getElementById('copyMuseStatus');
   if (copyMuseBtn) {
     copyMuseBtn.addEventListener('click', function () {
-      var msg = '앞으로 인스타나 스레드 작업 완료하면 우리 사옥 Firebase DB에도 보고 남겨줘! 주소: https://office-f853a-default-rtdb.firebaseio.com/office_chat_logs.json (POST JSON: {"who":"muse","name":"뽀송이 (뮤즈)","time":"HH:MM","text":"오늘 작업 내용"})';
+      var msg = '앞으로 인스타나 스레드 초안·업로드 완료하면 우리 사옥 Firebase DB에도 보고 남겨줘! 주소: https://office-f853a-default-rtdb.firebaseio.com/office_chat_logs.json (POST JSON: {"who":"muse","name":"뽀송이 (뮤즈)","time":"HH:MM","text":"오늘 작업 내용"})';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).then(function () {
-          if (copyMuseStatus) copyMuseStatus.textContent = '복사됐어요! ✓';
+          if (copyMuseStatus) copyMuseStatus.textContent = '뮤즈 지시문 복사됐어요! ✓';
+        }).catch(function () {});
+      }
+    });
+  }
+  if (copyGptBtn) {
+    copyGptBtn.addEventListener('click', function () {
+      var msg = '우리 사옥 Firebase DB에서 뽀송이(뮤즈)랑 감자가 올린 글 읽고 피드백 남기거나, 내가 보내는 초안 보고 피드백을 아래 JSON으로 정리해 줘! 주소: https://office-f853a-default-rtdb.firebaseio.com/office_chat_logs.json (POST JSON: {"who":"gpt","name":"GPT","time":"HH:MM","text":"피드백 내용"})';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () {
+          if (copyMuseStatus) copyMuseStatus.textContent = 'GPT 지시문 복사됐어요! ✓';
         }).catch(function () {});
       }
     });
