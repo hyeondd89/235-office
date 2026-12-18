@@ -868,6 +868,7 @@
           <div class="chat-head-title">🧸 #235-클레이-사옥</div>
           <div class="chat-head-sub">감자 · 뽀송이 · GPT · 대표 현지 업무 보고방</div>
         </div>
+        <button class="qchip" type="button" id="chatBottomBtn" style="flex:none;">↓ 최신</button>
       </div>
       <div class="chat-feed" id="chatFeed"></div>
       <div class="chat-foot">
@@ -1561,6 +1562,7 @@
   }
 
   var lastChatSig = '';
+  var chatScrolledOnce = false;
   function fetchFirebaseChats() {
     if (!window.fetch) return;
     fetch(FB_BASE + '/office_chat_logs.json')
@@ -1653,7 +1655,12 @@
     if (dc) dc.textContent = String(chatLogs.length);
     if (mc) mc.textContent = String(ceoCount);
     if (tc) tc.textContent = String(chatLogs.length);
-    feed.scrollTop = prevTop;
+    if (!chatScrolledOnce && lastChatSig) {
+      chatScrolledOnce = true;
+      feed.scrollTop = feed.scrollHeight;
+    } else {
+      feed.scrollTop = prevTop;
+    }
   }
 
   function addChat(who, text) {
@@ -1698,6 +1705,13 @@
     if (savedTab === 'chatroom') setView('chatroom');
   } catch (e) {}
 
+  var chatBottomBtn = document.getElementById('chatBottomBtn');
+  if (chatBottomBtn) {
+    chatBottomBtn.addEventListener('click', function () {
+      var feed = document.getElementById('chatFeed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    });
+  }
   var chatForm = document.getElementById('chatForm');
   var chatInput = document.getElementById('chatInput');
   var chatWho = document.getElementById('chatWho');
