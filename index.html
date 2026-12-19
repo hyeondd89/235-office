@@ -868,7 +868,7 @@
           <div class="chat-head-title">🧸 #235-클레이-사옥</div>
           <div class="chat-head-sub">감자 · 뽀송이 · GPT · 대표 현지 업무 보고방</div>
         </div>
-        <button class="qchip" type="button" id="chatBottomBtn" style="flex:none;">↓ 최신</button>
+        <button class="qchip" type="button" id="chatBottomBtn" style="flex:none;">↑ 최신</button>
       </div>
       <div class="chat-feed" id="chatFeed"></div>
       <div class="chat-foot">
@@ -1563,6 +1563,18 @@
 
   var lastChatSig = '';
   var chatScrolledOnce = false;
+  function sortChatKeys(keys) {
+    return keys.slice().sort(function (a, b) {
+      var aPush = a.charAt(0) === '-';
+      var bPush = b.charAt(0) === '-';
+      if (aPush && !bPush) return -1;
+      if (!aPush && bPush) return 1;
+      if (a < b) return 1;
+      if (a > b) return -1;
+      return 0;
+    });
+  }
+
   function fetchFirebaseChats() {
     if (!window.fetch) return;
     fetch(FB_BASE + '/office_chat_logs.json')
@@ -1570,7 +1582,7 @@
       .then(function (data) {
         if (!data || typeof data !== 'object') return;
         var list = [];
-        Object.keys(data).sort().forEach(function (k) {
+        sortChatKeys(Object.keys(data)).forEach(function (k) {
           var item = data[k];
           if (item && typeof item.text === 'string') {
             list.push({
@@ -1657,7 +1669,7 @@
     if (tc) tc.textContent = String(chatLogs.length);
     if (!chatScrolledOnce && lastChatSig) {
       chatScrolledOnce = true;
-      feed.scrollTop = feed.scrollHeight;
+      feed.scrollTop = 0;
     } else {
       feed.scrollTop = prevTop;
     }
@@ -1671,7 +1683,7 @@
     var mm = ('0' + now.getMinutes()).slice(-2);
     var meta = WHO_META[who] || WHO_META.ceo;
     var entry = { who: who, name: meta.name, time: hh + ':' + mm, text: clean };
-    chatLogs.push({ id: 'local-' + Date.now().toString(36), who: entry.who, name: entry.name, time: entry.time, text: entry.text });
+    chatLogs.unshift({ id: 'local-' + Date.now().toString(36), who: entry.who, name: entry.name, time: entry.time, text: entry.text });
     saveChats();
     renderChats();
     if (window.fetch) {
@@ -1709,7 +1721,7 @@
   if (chatBottomBtn) {
     chatBottomBtn.addEventListener('click', function () {
       var feed = document.getElementById('chatFeed');
-      if (feed) feed.scrollTop = feed.scrollHeight;
+      if (feed) feed.scrollTop = 0;
     });
   }
   var chatForm = document.getElementById('chatForm');
